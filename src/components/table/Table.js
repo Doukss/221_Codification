@@ -404,9 +404,12 @@ export class ModernTable {
   }
 
   renderTableBody() {
+    
     const tbody = document.getElementById(`${this.config.tableId}-body`);
     if (!tbody) return;
+    
 
+    
     tbody.innerHTML = "";
 
     const startIndex = (this.currentPage - 1) * this.config.itemsPerPage;

@@ -32,8 +32,8 @@ export class AuthController {
   redirectAfterLogin(role) {
     const routes = {
       admin: "/admin/dashboard",
-      boutiquier: "/boutiquier/products",
-      client: "client/boutique",
+      agent: "/agent/etudiant",
+      etudiant: "/etudiant/dashboard",
     };
 
     this.app.router.navigateTo(routes[role]);

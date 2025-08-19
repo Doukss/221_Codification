@@ -1,7 +1,7 @@
 import { ResponsiveHeader } from "../components/header/Header.js";
 import Sidebar from "../components/sidebar/Sidebar.js";
 
-export class BoutiquierLayout {
+export class AgentLayout {
   constructor(app) {
     this.app = app;
     this.container = document.createElement("div");
@@ -12,18 +12,17 @@ export class BoutiquierLayout {
 
   async setup() {
     this.container.innerHTML = `
-      <div id="sidebar-container" class="hidden md:block"></div>
+      <div id="sidebar-container" class="hidden md:flex"></div>
       <div class="flex flex-col lg:ml-56 w-full">
-        <div id="header-container" class=""w-full></div>
+        <div id="header-container" class="w-full"></div>
         <main id="main-content" class="overflow-auto"></main>
       </div>
     `;
     const { avatar, nom, prenom } = this.app.store.state.user;
 
     const header = new ResponsiveHeader({
-      currentPage: "Boutiquier",
-      subtitle: "Espace boutiquier",
-      userName: `${prenom} ${nom}` || "Boutiquier",
+      currentPage: "Admin",
+      userName: `${prenom} ${nom}` || "Admin",
       onMenuClick: () => this.toggleSidebar(),
       onThemeChange: () => this.toggleTheme(),
     });
@@ -37,31 +36,26 @@ export class BoutiquierLayout {
       },
       user: {
         avatar: avatar || "",
-        role: "Boutiquier",
-        name: `${prenom} ${nom} ` || "Boutiquier",
+        role: "Admin",
+        name: ` ${nom} ` || "Admin",
       },
       links: [
         {
-          text: "Mes Produits",
+          text: "Affection",
           icon: "ri-dashboard-line",
-          path: "/boutiquier/products",
+          path: "/agent/affectation",
           active: true,
         },
         {
-          text: "Mes Articles",
-          icon: "ri-article-line",
-          path: "/boutiquier/articles",
+          text: "Chambres",
+          icon: "ri-user-3-line",
+          path: "/agent/chambre",
         },
         {
-          text: "Demandes",
-          icon: "ri-shopping-bag-3-line",
-          path: "/boutiquier/dettes",
-        },
-        {
-          text: "Mes Clients",
-          icon: "ri-cloud-line",
-          path: "/boutiquier/clients",
-        },
+          text: "Etudiants",
+          icon: "ri-user-3-line",
+          path: "/agent/etudiant",
+        }
       ],
       onNavigate: (path) => this.app.router.navigateTo(path),
       onLogout: () => this.app.getController("Auth").logout(),

@@ -32,7 +32,7 @@ export default class Sidebar {
 
   #createSidebarMarkup() {
     return `
-      <div id="sidebar" class="flex flex-col justify-between p-3 fixed left-0 shadow-md h-full bg-white text-gray-900 w-64 lg:w-52 transform transition-transform duration-300 ease-in-out translate-x-0 z-50">
+      <div id="sidebar" class="flex flex-col justify-between p-3 fixed left-0 shadow-md h-full bg-white/ text-gray-900 w-64 lg:w-52 transform transition-transform duration-300 ease-in-out translate-x-0 z-50">
         <div class="flex flex-col gap-6">
           ${this.#createHeaderMarkup()}
           ${this.#createNavigationMarkup()}
@@ -61,7 +61,7 @@ export default class Sidebar {
       .map(
         (link) => `
       <li class="py-2 px-4 ${
-        link.active ? "bg-[#34505a] text-white shadow-lg rounded-3xl" : ""
+        link.active ? " text-white shadow-lg rounded" : ""
       }">
         <a href="${
           link.path || "#"
@@ -82,14 +82,13 @@ export default class Sidebar {
       </nav>
     `;
   }
-
   #createFooterMarkup() {
     return `
       <div class="flex items-center justify-between">
         <div class="flex gap-1">
           <img src="${this.config.user.avatar}" alt="Avatar" class="w-9 h-9 rounded-3xl object-cover">
           <div class="flex flex-col">
-            <span class="text-xs text-purple-500 font-medium">${this.config.user.role}</span>
+            <span class="text-xs text-[#06b6f1] font-medium">${this.config.user.role}</span>
             <p class="font-medium text-gray-800 text-xs">${this.config.user.name}</p>
           </div>
         </div>
@@ -145,18 +144,18 @@ this.element.classList.toggle("translate-x-0");
   setActiveLink(path) {
     this.element.querySelectorAll("li").forEach((li) => {
       li.classList.remove(
-        "bg-purple-500",
+        "bg-[#06b6f5]",
         "text-white",
-        "rounded-3xl",
+        "rounded",
         "shadow-lg"
       );
     });
 
     const activeLink = this.element.querySelector(`a[href="${path}"]`);
     activeLink?.parentElement.classList.add(
-      "bg-purple-500",
+      "bg-[#06b6f5]",
       "text-white",
-      "rounded-3xl",
+      "rounded",
       "shadow-lg"
     );
   }

@@ -8,6 +8,6 @@ export default {
   },
   plugins: [require("daisyui")],
   daisyui: {
-    themes: false, // ❌ désactive les thèmes par défaut
+    themes: false, 
   },
 };
