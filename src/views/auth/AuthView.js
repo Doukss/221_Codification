@@ -50,7 +50,7 @@ export class AuthView extends AbstractView {
         <button
           type="submit"
           id="loginButton"
-          class="w-full h-12 bg-gradient-to-tl from-[#05b8f4] to-[#143b48] text-white rounded font-medium"
+          class="w-full h-12 bg-gradient-to-tl from-[#10f4f8] to-[#7a09fb] text-white rounded font-medium"
         >
           <span id="buttonText">Se connectez</span>
           <span id="spinner" class="loading loading-spinner hidden"></span>

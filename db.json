@@ -18,7 +18,7 @@
       "telephone": "+221779999997",
       "email": "agent@campuslog.sn",
       "password": "agent123",
-      "avatar": "https://pikaso.cdnpk.net/public/production/prompt-templates/211.png?preview=1",
+      "avatar": "https://res.cloudinary.com/dvzo0zlpg/image/upload/v1755597142/kvvrgyjecs1xvkzyku8s.png",
       "role": "agent",
       "deleted": false
     },
@@ -39,7 +39,7 @@
       "prenom": "Ousmane",
       "email": "benzo020@gmail.com",
       "password": "liverppol",
-      "avatar": "https://res.cloudinary.com/dvzo0zlpg/image/upload/v1755296675/ojkk1kcrecdpffeukrsk.jpg",
+      "avatar": "https://res.cloudinary.com/dvzo0zlpg/image/upload/v1755597183/iy0b4hb9icuirmlbiacg.jpg",
       "telephone": "+221779009874",
       "role": "agent",
       "deleted": false
@@ -62,7 +62,7 @@
       "code": "CH-101-A",
       "numero": "101",
       "capacite": 30,
-      "statut": "libre",
+      "etat": "libre",
       "id_etage": "2",
       "deleted": false
     },
@@ -71,7 +71,7 @@
       "code": "CH-101-B",
       "numero": "40",
       "capacite": 50,
-      "statut": "libre",
+      "etat": "libre",
       "id_etage": "1",
       "deleted": false
     },
@@ -80,7 +80,7 @@
       "code": "BB2*EA1*CH4",
       "numero": "4",
       "capacite": 28,
-      "statut": "libre",
+      "etat": "libre",
       "id_etage": "1",
       "deleted": false
     }

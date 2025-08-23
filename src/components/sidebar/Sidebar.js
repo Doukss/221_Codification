@@ -88,13 +88,13 @@ export default class Sidebar {
         <div class="flex gap-1">
           <img src="${this.config.user.avatar}" alt="Avatar" class="w-9 h-9 rounded-3xl object-cover">
           <div class="flex flex-col">
-            <span class="text-xs text-[#06b6f1] font-medium">${this.config.user.role}</span>
+            <span class="text-xs text-[#7a09fb] font-medium">${this.config.user.role}</span>
             <p class="font-medium text-gray-800 text-xs">${this.config.user.name}</p>
           </div>
         </div>
         <div class="dropdown dropdown-top w-9 h-9 flex justify-center items-center hover:bg-gray-50 rounded border border-gray-300">
           <i class="ri-expand-up-down-line" tabindex="0" role="button"></i>
-          <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-1 w-44 p-2 shadow-sm">
+          <ul tabindex="0" class="dropdown-content menu bg-white rounded-box z-1 w-44 p-2 shadow-sm">
             <li>
               <a href="#/profile" class="text-sm font-semibold border-b border-gray-100">
                 <i class="ri-settings-2-line font-medium"></i>
@@ -144,7 +144,7 @@ this.element.classList.toggle("translate-x-0");
   setActiveLink(path) {
     this.element.querySelectorAll("li").forEach((li) => {
       li.classList.remove(
-        "bg-[#06b6f5]",
+        "bg-[#7a09fb]",
         "text-white",
         "rounded",
         "shadow-lg"
@@ -153,7 +153,7 @@ this.element.classList.toggle("translate-x-0");
 
     const activeLink = this.element.querySelector(`a[href="${path}"]`);
     activeLink?.parentElement.classList.add(
-      "bg-[#06b6f5]",
+      "bg-[#7a09fb]",
       "text-white",
       "rounded",
       "shadow-lg"

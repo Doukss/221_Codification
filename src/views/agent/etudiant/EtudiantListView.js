@@ -72,30 +72,56 @@ export class EtudiantListView extends AbstractView {
       });
 
       // Créer la table moderne
-      this.table = new ModernTable({
-        columns: [
-          { key: "matricule", header: "Matricule" },
-          { key: "nom", header: "Nom complet" },
-          { key: "email", header: "Email" },
-          { key: "sexe", header: "Sexe" },
-          { key: "filiere", header: "Filière" },
-          { key: "niveau", header: "Niveau" },
-          { key: "chambre", header: "Chambre" },
-          {
-            key: "statut",
-            header: "Statut",
-            render: (item) =>
-              `<span class="${item.statutClass}">${item.statut}</span>`,
-          },
-        ],
+      // this.table = new ModernTable({
+      //   columns: [
+      //     { key: "matricule", header: "Matricule" },
+      //     { key: "id", header: "Nom complet" },
+      //     { key: "email", header: "Email" },
+      //     { key: "sexe", header: "Sexe" },
+      //     { key: "filiere", header: "Filière" },
+      //     { key: "niveau", header: "Niveau" },
+      //     { key: "chambre", header: "Chambre" },
+      //     {
+      //       key: "statut",
+      //       header: "Statut",
+      //       render: (item) =>
+      //         `<span class="${item.statutClass}">${item.statut}</span>`,
+      //     },
+      //   ],
 
-        data:this.etudiants,
-        searchable: true,
-        sortable: true,
-        striped: true,
-        hoverEffect: true,
-        itemsPerPage: 5,
-      });
+      //   data,
+      //   searchable: true,
+      //   sortable: true,
+      //   striped: true,
+      //   hoverEffect: true,
+      //   itemsPerPage: 5,
+      // });
+
+      this.table = new ModernTable({
+  columns: [
+    { key: "matricule", header: "Matricule" },
+    { key: "nom", header: "Nom complet" },   // ✅ ici on affiche bien `nom`
+    { key: "email", header: "Email" },
+    { key: "sexe", header: "Sexe" },
+    { key: "filiere", header: "Filière" },
+    { key: "niveau", header: "Niveau" },
+    { key: "chambre", header: "Chambre" },
+    {
+      key: "statut",
+      header: "Statut",
+      render: (item) =>
+        `<span class="${item.statutClass}">${item.statut}</span>`,
+    },
+  ],
+
+  data,
+  searchable: true,
+  sortable: true,
+  striped: true,
+  hoverEffect: true,
+  itemsPerPage: 5,
+});
+
 
       const tableDom = await this.table.getDom();
                 this.container.appendChild(tableDom);
@@ -112,4 +138,7 @@ export class EtudiantListView extends AbstractView {
       this.hideLoading(loader);
     }
   }
+
+
+
 }

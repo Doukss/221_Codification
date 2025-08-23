@@ -1,5 +1,8 @@
 import { AbstractView } from "../../AbstractView.js";
+import { Modal } from "../../../components/modal/Modal.js";
 import { ModernTable } from "../../../components/table/Table.js"; // ajuste le chemin si besoin
+import { ChambreEditModal } from "./ChambreEditModal.js";
+import { ChambreFormModal } from "./ChambreFormModal.js";
 
 export class ChambreListView extends AbstractView {
   constructor(app, { params, route } = {}) {
@@ -73,7 +76,7 @@ export class ChambreListView extends AbstractView {
             render: (item) =>
               `<span class="${item.etatClass}">${item.etat}</span>`,
           },
-          { key: "etage", header: "Étage" },
+          { key: "nom_etage", header: "Étage" },
         ],
         data,
         searchable: true,
@@ -106,6 +109,16 @@ export class ChambreListView extends AbstractView {
           ],
         },
       });
+
+    // initFloatingButton() {
+    //     this.fab = new FloatingActionButton({
+    //       icon: "ri-add-line",
+    //       color: "primary",
+    //       position: "bottom-right",
+    //       size: "lg",
+    //       onClick: () => this.formModal.open(),
+    //     });
+    //   }
 
       const tableDom = await this.table.getDom();
       this.container.appendChild(tableDom);
